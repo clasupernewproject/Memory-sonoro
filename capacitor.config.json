@@ -1,0 +1,9 @@
+{
+  "appId": "it.claudiobocchi.memorysonoro",
+  "appName": "Memory Sonoro",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#86d3f7"
+  }
+}

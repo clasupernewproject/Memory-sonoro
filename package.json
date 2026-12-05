@@ -1,0 +1,17 @@
+{
+  "name": "memory-sonoro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Memory Sonoro · Colori da Ascoltare – app iOS con Capacitor",
+  "scripts": {
+    "www": "bash scripts/prepara-www.sh"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest",
+    "@capacitor/ios": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "@capacitor/assets": "latest"
+  }
+}

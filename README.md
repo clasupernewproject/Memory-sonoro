@@ -22,3 +22,10 @@ Le versioni precedenti (play-v20 … v65, ecc.) sono state rimosse a dicembre 20
 
 ## Pubblicazione su GitHub Pages
 Settings → Pages → Deploy from a branch → `main` / `root`.
+
+## App iOS (TestFlight)
+Il gioco viene trasformato in app con Capacitor e compilato sui Mac di GitHub (non serve un Mac).
+- `capacitor.config.json` – nome e identificativo dell'app (`it.claudiobocchi.memorysonoro`)
+- `resources/` – icona e schermata di avvio
+- `scripts/prepara-www.sh` – copia in `www/` i file del gioco
+- `.github/workflows/ios-testflight.yml` – compila e carica su TestFlight; si avvia a mano da Actions e usa i secrets `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`.
