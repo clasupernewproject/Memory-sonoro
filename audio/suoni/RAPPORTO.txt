@@ -10,7 +10,7 @@ GIA PRESENTE audio/suoni/citta-horn.mp3
 GIA PRESENTE audio/suoni/citta-bell.mp3
 GIA PRESENTE audio/suoni/citta-train.mp3
 GIA PRESENTE audio/suoni/citta-beep.mp3
-OK audio/suoni/mare-wave.mp3 4KB
+OK audio/suoni/mare-wave.mp3 96KB
 GIA PRESENTE audio/suoni/mare-gull.mp3
 GIA PRESENTE audio/suoni/mare-boat.mp3
 GIA PRESENTE audio/suoni/mare-dolphin.mp3
