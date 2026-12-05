@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p audio/suoni
           : > audio/suoni/RAPPORTO.txt
-          grep -v '^#' audio/fonti.tsv | while IFS=$'\t' read -r dest url start; do
+          grep -v '^#' audio/fonti.tsv | while IFS=$'\t' read -r dest url start extra; do
             [ -z "$dest" ] && continue
             if [ -s "$dest" ]; then echo "GIA PRESENTE $dest" >> audio/suoni/RAPPORTO.txt; continue; fi
             tmp=$(mktemp)
@@ -24,7 +24,7 @@ jobs:
             echo "$code $dest"
             if [ "$code" = "200" ] \
                && ffmpeg -nostdin -hide_banner -loglevel error -y -ss "${start:-0}" -i "$tmp" -t 8 -vn -ac 1 -ar 44100 \
-                  -af "afade=t=in:d=0.02,areverse,afade=t=in:d=0.4,areverse,loudnorm=I=-16:TP=-1.5" -b:a 96k "$dest"; then
+                  -af "${extra:+$extra,}afade=t=in:d=0.02,areverse,afade=t=in:d=0.4,areverse,loudnorm=I=-16:TP=-1.5" -b:a 96k "$dest"; then
               echo "OK $dest $(du -k "$dest" | cut -f1)KB" >> audio/suoni/RAPPORTO.txt
             else
               echo "ERRORE $code $dest $url" >> audio/suoni/RAPPORTO.txt; rm -f "$dest"

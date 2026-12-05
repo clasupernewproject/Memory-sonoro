@@ -1,4 +1,4 @@
-# file_di_destinazione	indirizzo_originale	inizio_secondi
+# file_di_destinazione	indirizzo_originale	inizio_secondi	filtro_extra(facoltativo)
 audio/suoni/fattoria-cow.mp3	https://upload.wikimedia.org/wikipedia/commons/4/48/Mudchute_cow_1.ogg	0
 audio/suoni/fattoria-rooster.mp3	https://upload.wikimedia.org/wikipedia/commons/c/c5/Rooster_crowing.ogg	0.55
 audio/suoni/fattoria-sheep.mp3	https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_bleating.ogg	0
@@ -11,7 +11,7 @@ audio/suoni/citta-horn.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/f
 audio/suoni/citta-bell.mp3	https://upload.wikimedia.org/wikipedia/commons/9/90/Doorbell-cheap-dingdong.ogg	0
 audio/suoni/citta-train.mp3	https://upload.wikimedia.org/wikipedia/commons/7/7a/WWS_Signalhorntrainhorn.ogg	0
 audio/suoni/citta-beep.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/Beep-09.ogg	0
-audio/suoni/mare-wave.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/Small%20sea%20waves%20at%20rocky%20beach.opus	10
+audio/suoni/mare-wave.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/Small%20sea%20waves%20at%20rocky%20beach.opus	0	pan=mono|c0=c0
 audio/suoni/mare-gull.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/M%C3%B6wengeschrei.ogg	0
 audio/suoni/mare-boat.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/Bl%C3%BCmlisalp%20Horn.ogg	0
 audio/suoni/mare-dolphin.mp3	https://commons.wikimedia.org/wiki/Special:Redirect/file/161691%20felixblume%20dolphin-screaming-underwater-in-caribbean-sea-mexico.wav	0
