@@ -1,24 +1,20 @@
-# Memory Sonoro – Prototipo
+# Memory Sonoro · Colori da Ascoltare
 
-Prima versione funzionante del livello **La fattoria**.
+Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e si trovano le coppie.
 
-## Contenuto
-- 12 carte
-- 6 coppie sonore
-- grafica adatta a tablet
-- conteggio mosse e coppie
-- animazione finale
-- suoni generati direttamente dal browser, quindi non servono file audio esterni
+## File del progetto
+- `index.html` – menu con la scelta dei livelli
+- `play.html` – il gioco (livelli 1–8, scelti con `?level=`)
+- `savana.html` – livello La savana
+- `halloween.html`, `natale.html` – livelli a tema (non ancora nel menu)
+- `levels.js` – elenco dei livelli, dei suoni e logica del gioco
+- `finish.js` – animazione finale
+- `custom-audio.js` – suoni registrati da Claudio
+- `levels.css` – grafica
+- `artwork/` – sfondi dei livelli
+- `audio/` – suoni registrati
 
-## Avvio
-Apri `index.html` in un browser.
+Le versioni precedenti (play-v20 … v65, ecc.) sono state rimosse a dicembre 2026 e restano consultabili nella cronologia di GitHub.
 
 ## Pubblicazione su GitHub Pages
-1. Carica tutti i file nella cartella principale del repository.
-2. Apri `Settings`.
-3. Vai su `Pages`.
-4. In `Build and deployment`, scegli `Deploy from a branch`.
-5. Seleziona `main` e `/root`.
-6. Salva.
-
-Dopo qualche minuto GitHub mostrerà il link pubblico del gioco.
+Settings → Pages → Deploy from a branch → `main` / `root`.

@@ -9,6 +9,7 @@
 <meta http-equiv="Expires" content="0">
 <title>Memory Sonoro · Colori da Ascoltare</title>
 <link rel="stylesheet" href="levels.css?v=65">
+<style>.savana-thumb{background-image:url("artwork/savana-pulita.png?v=8c")!important}</style>
 </head>
 <body class="menu-page">
 <main class="menu-shell">
@@ -18,10 +19,19 @@
   <section class="level-grid" id="levelGrid"></section>
 </main>
 <script>
-const levels=[['La fattoria','🐄'],['La città','🚦'],['La giungla','🐆'],['La montagna','🏔️'],['Il bosco','🌳'],['La notte','🌙'],['Il mare','🌊'],['Suoni monelli','💨']];
-const gameLevels=[0,1,5,3,4,6,2,7];
+const levels=[
+ {name:'La fattoria',icon:'🐄',cls:'l0',href:'play.html?level=0&build=65'},
+ {name:'La città',icon:'🚦',cls:'l1',href:'play.html?level=1&build=65'},
+ {name:'La giungla',icon:'🐆',cls:'l2',href:'play.html?level=5&build=65'},
+ {name:'La montagna',icon:'🏔️',cls:'l3',href:'play.html?level=3&build=65'},
+ {name:'Il bosco',icon:'🌳',cls:'l4',href:'play.html?level=4&build=65'},
+ {name:'La notte',icon:'🌙',cls:'l5',href:'play.html?level=6&build=65'},
+ {name:'Il mare',icon:'🌊',cls:'l6',href:'play.html?level=2&build=65'},
+ {name:'Suoni monelli',icon:'💨',cls:'l7',href:'play.html?level=7&build=65'},
+ {name:'La savana',icon:'🦁',cls:'savana-thumb',href:'savana.html?v=8c'}
+];
 const grid=document.querySelector('#levelGrid');
-levels.forEach((x,i)=>{const a=document.createElement('a');a.href='play-v65.html?level='+gameLevels[i]+'&build=65';a.className='level-card';a.innerHTML=`<span class="thumb level-bg l${i}"></span><span class="level-label"><b>Livello ${i+1}</b><span>${x[1]} ${x[0]}</span></span>`;grid.appendChild(a)});
+levels.forEach((x,i)=>{const a=document.createElement('a');a.href=x.href;a.className='level-card';a.innerHTML=`<span class="thumb level-bg ${x.cls}"></span><span class="level-label"><b>Livello ${i+1}</b><span>${x.icon} ${x.name}</span></span>`;grid.appendChild(a)});
 </script>
 </body>
 </html>
