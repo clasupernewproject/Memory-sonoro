@@ -13,6 +13,7 @@ Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e s
 - `custom-audio.js` – suoni registrati da Claudio
 - `suoni-locali.js` – fa usare al gioco i suoni salvati in `audio/suoni/`
 - `levels.css` – grafica
+- `progress.js` – ricorda i livelli completati (sul dispositivo) e tiene bloccati i "Suoni monelli" finché non sono stati completati tutti gli altri livelli. Per provare l'app: 5 tocchi veloci sul titolo del menu sbloccano tutto.
 - `artwork/` – sfondi dei livelli
 - `audio/` – suoni registrati da Claudio (`audio/natale/`) e suoni d'archivio convertiti in MP3 (`audio/suoni/`, fonti in `audio/fonti.tsv`)
 

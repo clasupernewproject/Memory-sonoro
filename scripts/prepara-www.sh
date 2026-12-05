@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf www && mkdir -p www/audio
-cp index.html play.html savana.html halloween.html natale.html \
+cp index.html play.html savana.html halloween.html natale.html progress.js \
    levels.js finish.js custom-audio.js suoni-locali.js levels.css www/
 cp -R artwork www/
 cp -R audio/suoni audio/natale www/audio/
