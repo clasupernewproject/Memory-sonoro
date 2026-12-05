@@ -32,4 +32,4 @@ Prima della distribuzione commerciale va completata la verifica puntuale di auto
 ## Natale
 Suoni reali da Wikimedia Commons (se non si caricano, il gioco usa un suono sintetico di riserva):
 Campanelli — `Sleigh bells.wav`; Camino — `Campfire sound ambience.ogg` (Glaneur de sons, CC BY 3.0, via Freesound); Neve — `Crunchy Snow Walking Sound Effect - Human Sounds.opus` (Free Sounds Library). Licenza di campanelli e neve da verificare sulle pagine Commons.
-Babbo Natale, Renna e Regalo: ancora suoni sintetici, in attesa di registrazioni.
+Babbo Natale, Slitta e Regalo: ancora suoni sintetici, in attesa di registrazioni.
