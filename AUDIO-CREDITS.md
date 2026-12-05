@@ -1,6 +1,6 @@
 # Crediti e fonti audio – Memory Sonoro
 
-Le registrazioni reali usate nella demo provengono principalmente da Wikimedia Commons. Questo inventario serve a mantenere tracciabili le fonti prima della release definitiva.
+Le registrazioni reali usate nella demo provengono principalmente da Wikimedia Commons. Da dicembre 2026 sono tutte salvate nel progetto in `audio/suoni/` (MP3, max 8 s); l'elenco completo con l'indirizzo d'origine di ciascun file è in `audio/fonti.tsv`. Questo inventario serve a mantenere tracciabili le fonti prima della release definitiva.
 
 ## Fattoria
 Mucca — `Mudchute cow 1.ogg`; Gallo — `Rooster crowing.ogg`; Pecora — `Sheep bleat.ogg`; Cavallo — `Wiehern.ogg`; Maiale — `Mudchute pig 2.ogg`; Cane — `Barking of a dog.ogg`.
@@ -9,7 +9,7 @@ Mucca — `Mudchute cow 1.ogg`; Gallo — `Rooster crowing.ogg`; Pecora — `She
 Autobus — `WWS CityBusMANSG220horn.ogg`; Sirena — `Siren.ogg`; Clacson — `Car Horn.wav`; Campanello — `Doorbell-cheap-dingdong.ogg`; Treno — `WWS Signalhorntrainhorn.ogg`; Semaforo/beep — `Beep-09.ogg`.
 
 ## Mare
-Onde — `Small sea waves at rocky beach.opus`; Gabbiano — `Gull 1.ogg`; Barca — `Blümlisalp Horn.ogg`; Delfino — `161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav` (registrazione subacquea reale, CC0; 44 s / circa 6,04 MB, da alleggerire); Splash — `Emptying syringe in water slow.ogg`; Conchiglia — `Conch shell.ogg`.
+Onde — `alkaibeach` di jasinski (Freesound 18363, CC0, via OpenGameArt); Gabbiano — `Gull 1.ogg`; Barca — `Blümlisalp Horn.ogg`; Delfino — `161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav` (registrazione subacquea reale, CC0; 44 s / circa 6,04 MB, da alleggerire); Splash — `Emptying syringe in water slow.ogg`; Conchiglia — `Conch shell.ogg`.
 
 ## Montagna
 Cervo — `Male roe deer growl.ogg`; Marmotta — `2006, Murmeldjur BHW 2006.ogg`; Aquila — `Golden eagle.ogg`; Ruscello — `Hemlock stream.ogg`; Vento — `Howling wind.ogg`; Campanaccio — `Cowbell.ogg`.
