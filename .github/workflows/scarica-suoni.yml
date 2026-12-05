@@ -20,17 +20,20 @@ jobs:
             [ -z "$dest" ] && continue
             if [ -s "$dest" ]; then echo "GIA PRESENTE $dest" >> audio/suoni/RAPPORTO.txt; continue; fi
             tmp=$(mktemp)
-            if curl -sfL --retry 3 -A "MemorySonoro/1.0 (github.com/clasupernewproject/memory-sonoro)" -o "$tmp" "$url" \
+            code=$(curl -sL --connect-timeout 10 --max-time 60 --retry 2 --retry-max-time 90 -w '%{http_code}' -A "MemorySonoro/1.0 (https://github.com/clasupernewproject/memory-sonoro)" -o "$tmp" "$url" || echo 000)
+            echo "$code $dest"
+            if [ "$code" = "200" ] \
                && ffmpeg -nostdin -hide_banner -loglevel error -y -ss "${start:-0}" -i "$tmp" -t 8 -vn -ac 1 -ar 44100 \
                   -af "afade=t=in:d=0.02,areverse,afade=t=in:d=0.4,areverse,loudnorm=I=-16:TP=-1.5" -b:a 96k "$dest"; then
               echo "OK $dest $(du -k "$dest" | cut -f1)KB" >> audio/suoni/RAPPORTO.txt
             else
-              echo "ERRORE $dest $url" >> audio/suoni/RAPPORTO.txt; rm -f "$dest"
+              echo "ERRORE $code $dest $url" >> audio/suoni/RAPPORTO.txt; rm -f "$dest"
             fi
             rm -f "$tmp"; sleep 1
           done
           cat audio/suoni/RAPPORTO.txt
       - name: Salva nel repository
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
