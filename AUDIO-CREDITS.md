@@ -28,3 +28,8 @@ Puzzetta — `Fart.ogg`; Rutto — `Burp.ogg`; Singhiozzo — `Hiccupsound.ogg`;
 
 ## Controllo prima della release
 Prima della distribuzione commerciale va completata la verifica puntuale di autore, licenza e attribuzione di ogni file. Dove possibile saranno preferiti CC0/pubblico dominio o file con attribuzione chiaramente compatibile con la distribuzione dell'app. I file pesanti o poco adatti a Safari/iPhone (in particolare delfino WAV e giaguaro FLAC) vanno convertiti o sostituiti con versioni audio leggere e compatibili.
+
+## Natale
+Suoni reali da Wikimedia Commons (se non si caricano, il gioco usa un suono sintetico di riserva):
+Campanelli — `Sleigh bells.wav`; Camino — `Campfire sound ambience.ogg` (Glaneur de sons, CC BY 3.0, via Freesound); Neve — `Crunchy Snow Walking Sound Effect - Human Sounds.opus` (Free Sounds Library). Licenza di campanelli e neve da verificare sulle pagine Commons.
+Babbo Natale, Renna e Regalo: ancora suoni sintetici, in attesa di registrazioni.
