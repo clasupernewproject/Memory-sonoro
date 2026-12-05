@@ -55,10 +55,14 @@ jobs:
           $PB -c "Delete :UISupportedInterfaceOrientations" "$PLIST" || true
           $PB -c "Add :UISupportedInterfaceOrientations array" "$PLIST"
           $PB -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" "$PLIST"
+          $PB -c "Add :UISupportedInterfaceOrientations:1 string UIInterfaceOrientationLandscapeLeft" "$PLIST"
+          $PB -c "Add :UISupportedInterfaceOrientations:2 string UIInterfaceOrientationLandscapeRight" "$PLIST"
           $PB -c "Delete :UISupportedInterfaceOrientations~ipad" "$PLIST" || true
           $PB -c "Add :UISupportedInterfaceOrientations~ipad array" "$PLIST"
           $PB -c "Add :UISupportedInterfaceOrientations~ipad:0 string UIInterfaceOrientationPortrait" "$PLIST"
           $PB -c "Add :UISupportedInterfaceOrientations~ipad:1 string UIInterfaceOrientationPortraitUpsideDown" "$PLIST"
+          $PB -c "Add :UISupportedInterfaceOrientations~ipad:2 string UIInterfaceOrientationLandscapeLeft" "$PLIST"
+          $PB -c "Add :UISupportedInterfaceOrientations~ipad:3 string UIInterfaceOrientationLandscapeRight" "$PLIST"
           cd ios/App
           sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = 1.0;/g; s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = ${{ github.run_number }};/g" App.xcodeproj/project.pbxproj
           grep -m2 -E "MARKETING_VERSION|CURRENT_PROJECT_VERSION" App.xcodeproj/project.pbxproj

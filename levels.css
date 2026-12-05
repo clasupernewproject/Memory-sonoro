@@ -24,8 +24,8 @@ body{min-height:100svh}
 .level-label{display:flex;flex-direction:column;padding:10px 12px 13px;gap:2px}.level-label b{font-size:13px;color:#667}.level-label span{font-weight:900;font-size:17px}
 @media(min-width:720px){.level-grid{grid-template-columns:repeat(4,1fr)}}
 
-.play-page{display:grid;place-items:start center;background:#80d2fa;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-.screen{position:relative;width:min(100vw,683px);width:min(100dvw,683px);aspect-ratio:2/3;overflow:hidden;background:#8ed9ff;touch-action:manipulation;-webkit-user-select:none;user-select:none;
+.play-page{display:grid;place-items:center;min-height:100dvh;box-sizing:border-box;background:#80d2fa center/cover no-repeat;overflow:hidden;isolation:isolate;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.screen{position:relative;width:min(100vw,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3));aspect-ratio:2/3;overflow:hidden;background:#8ed9ff;touch-action:manipulation;-webkit-user-select:none;user-select:none;
  --grid-left:20%;--grid-top:40%;--grid-width:62%;--grid-height:41%;--counter-top:24.3%;--pairs-left:40.1%;--moves-left:68.5%}
 .art{position:absolute;inset:0;width:100%;height:100%;background-size:100% 100%;background-position:center}
 
@@ -61,3 +61,5 @@ body{min-height:100svh}
 .panel h2{font-size:clamp(30px,8vw,58px);margin:.15em}.panel p{font-size:clamp(16px,4vw,25px)}
 .panel button,.panel a{display:inline-block;border:0;border-radius:999px;padding:.75em 1.25em;margin:.25em;background:#ef4f87;color:white;font-size:clamp(14px,3.8vw,22px);font-weight:900;text-decoration:none;min-height:44px}
 .panel a{background:#614bd7}.stars{font-size:clamp(28px,8vw,58px)}
+/* Sfondo sfocato ai lati quando lo schermo non è 2:3 (iPhone lunghi, schermo orizzontale) */
+.play-page::before{content:'';position:fixed;inset:-40px;z-index:-1;background:inherit;filter:blur(22px) brightness(.85)}
