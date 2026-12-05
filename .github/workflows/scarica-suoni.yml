@@ -1,0 +1,39 @@
+name: Scarica e converti i suoni
+on:
+  push:
+    branches: [main]
+    paths: ['audio/fonti.tsv', '.github/workflows/scarica-suoni.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  suoni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Scarica e converti in MP3
+        run: |
+          mkdir -p audio/suoni
+          : > audio/suoni/RAPPORTO.txt
+          grep -v '^#' audio/fonti.tsv | while IFS=$'\t' read -r dest url start; do
+            [ -z "$dest" ] && continue
+            if [ -s "$dest" ]; then echo "GIA PRESENTE $dest" >> audio/suoni/RAPPORTO.txt; continue; fi
+            tmp=$(mktemp)
+            if curl -sfL --retry 3 -A "MemorySonoro/1.0 (github.com/clasupernewproject/memory-sonoro)" -o "$tmp" "$url" \
+               && ffmpeg -nostdin -hide_banner -loglevel error -y -ss "${start:-0}" -i "$tmp" -t 8 -vn -ac 1 -ar 44100 \
+                  -af "afade=t=in:d=0.02,areverse,afade=t=in:d=0.4,areverse,loudnorm=I=-16:TP=-1.5" -b:a 96k "$dest"; then
+              echo "OK $dest $(du -k "$dest" | cut -f1)KB" >> audio/suoni/RAPPORTO.txt
+            else
+              echo "ERRORE $dest $url" >> audio/suoni/RAPPORTO.txt; rm -f "$dest"
+            fi
+            rm -f "$tmp"; sleep 1
+          done
+          cat audio/suoni/RAPPORTO.txt
+      - name: Salva nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add audio/suoni
+          git diff --cached --quiet || git commit -m "Suoni scaricati e convertiti in MP3"
+          git push
