@@ -34,5 +34,5 @@ Suoni reali da Wikimedia Commons (se non si caricano, il gioco usa un suono sint
 Camino — `Campfire sound ambience.ogg` (Glaneur de sons, CC BY 3.0, via Freesound); Neve — `Crunchy Snow Walking Sound Effect - Human Sounds.opus` (Free Sounds Library). Licenza della neve da verificare sulle pagine Commons.
 Campanelli — `audio/suoni/natale-bells.mp3`, "Christmas Sleigh Bells Jingling" di Dragon Studio (Pixabay, file 451852), fornito da Claudio; licenza Pixabay.
 Babbo Natale — `audio/natale/babbo-natale-claudio.mp3`, "Santa Claus Laugh" di Universfield (Pixabay, file 252035), fornito da Claudio; licenza Pixabay.
-Slitta — `audio/natale/slitta-claudio.mp3`, zoccoli registrati da Claudio.
+Slitta — `audio/natale/slitta-claudio.mp3`, "Horse Walking" di Universfield (Pixabay, file 123782), fornito da Claudio; licenza Pixabay.
 Regalo — `audio/natale/regalo-claudio.mp3`, carta da pacco registrata da Claudio.
