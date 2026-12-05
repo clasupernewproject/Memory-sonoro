@@ -9,7 +9,7 @@
 <meta http-equiv="Expires" content="0">
 <title>Memory Sonoro · Colori da Ascoltare</title>
 <link rel="stylesheet" href="levels.css?v=65">
-<style>.savana-thumb{background-image:url("artwork/savana-pulita.png?v=8c")!important}</style>
+<style>.savana-thumb{background-image:url("artwork/savana-pulita.png?v=8c")!important}.natale-thumb{background-image:url("artwork/natale.svg?v=1")!important}</style>
 </head>
 <body class="menu-page">
 <main class="menu-shell">
@@ -28,7 +28,8 @@ const levels=[
  {name:'La notte',icon:'🌙',cls:'l5',href:'play.html?level=6&build=65'},
  {name:'Il mare',icon:'🌊',cls:'l6',href:'play.html?level=2&build=65'},
  {name:'Suoni monelli',icon:'💨',cls:'l7',href:'play.html?level=7&build=65'},
- {name:'La savana',icon:'🦁',cls:'savana-thumb',href:'savana.html?v=8c'}
+ {name:'La savana',icon:'🦁',cls:'savana-thumb',href:'savana.html?v=8c'},
+ {name:'Natale',icon:'🎄',cls:'natale-thumb',href:'natale.html?v=1'}
 ];
 const grid=document.querySelector('#levelGrid');
 levels.forEach((x,i)=>{const a=document.createElement('a');a.href=x.href;a.className='level-card';a.innerHTML=`<span class="thumb level-bg ${x.cls}"></span><span class="level-label"><b>Livello ${i+1}</b><span>${x.icon} ${x.name}</span></span>`;grid.appendChild(a)});

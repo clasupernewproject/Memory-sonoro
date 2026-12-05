@@ -6,7 +6,8 @@ Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e s
 - `index.html` – menu con la scelta dei livelli
 - `play.html` – il gioco (livelli 1–8, scelti con `?level=`)
 - `savana.html` – livello La savana
-- `halloween.html`, `natale.html` – livelli a tema (non ancora nel menu)
+- `natale.html` – livello Natale
+- `halloween.html` – livello Halloween (non ancora nel menu)
 - `levels.js` – elenco dei livelli, dei suoni e logica del gioco
 - `finish.js` – animazione finale
 - `custom-audio.js` – suoni registrati da Claudio
