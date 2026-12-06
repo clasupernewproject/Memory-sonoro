@@ -42,10 +42,12 @@ const LEVELS=[
 {id:'raspberry',name:'Pernacchia',emoji:'😛',audio:'audio/pernacchia-claudio.ogg'},
 {id:'sneeze',name:'Starnuto',emoji:'🤧',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Sneeze.ogg'},
 {id:'hiccup',name:'Singhiozzo',emoji:'😮',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Hiccupsound.ogg'},
-{id:'bla',name:'Bla bla',emoji:'🗯️',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Four%20Years%20Old%20child%20laughing.ogg'}]}
+{id:'bla',name:'Bla bla',emoji:'🗯️',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Four%20Years%20Old%20child%20laughing.ogg'}]},
+// Mix a sorpresa: le carte vengono pescate a caso da tutti i livelli (vedi mix.js)
+{name:'Mix a sorpresa',bg:0,items:[]}
 ];
 const raw=Number(new URLSearchParams(location.search).get('level')||0);
-const levelIndex=Number.isFinite(raw)?Math.max(0,Math.min(7,raw)):0;
+const levelIndex=Number.isFinite(raw)?Math.max(0,Math.min(LEVELS.length-1,raw)):0;
 const level=LEVELS[levelIndex];
 document.title='Memory Sonoro · '+level.name;
 const art=document.querySelector('#art'),screen=document.querySelector('#screen'),grid=document.querySelector('#grid'),movesEl=document.querySelector('#moves'),pairsEl=document.querySelector('#pairs'),win=document.querySelector('#win');
