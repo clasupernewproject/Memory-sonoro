@@ -12,9 +12,11 @@
 <style>
 .home{background:#fff!important;color:#173d9b!important;font-size:clamp(30px,7vw,52px)!important;display:grid!important;place-items:center!important;font-weight:900!important;box-shadow:0 2px 8px #0002!important;line-height:1!important}
 .finish-parade{position:absolute;z-index:19;inset:0;pointer-events:none;overflow:hidden;display:none}
+.mix-banner{position:absolute;z-index:5;left:50%;top:var(--banner-top,16.6%);transform:translateX(-50%);width:56%;padding:.35em 0;border:3px solid #fff;border-radius:999px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#5ee7a0,#4facfe,#a66cff);color:#fff;font-weight:900;font-size:clamp(11px,3.2vw,19px);text-align:center;white-space:nowrap;text-shadow:0 1px 2px #0008;box-shadow:0 3px 8px #0004;pointer-events:none}
+.screen.l0 .mix-banner{--banner-top:18.4%}.screen.l7 .mix-banner{--banner-top:15.6%}
 .animal-tower{position:absolute;left:50%;bottom:9%;width:46%;height:64%;transform:translateX(-50%);transform-origin:50% 100%}
 </style>
-<script src="progress.js?v=1"></script>
+<script src="progress.js?v=2"></script>
 </head>
 <body class="play-page">
 <main id="screen" class="screen">
@@ -72,6 +74,7 @@ if(levelIndex===6){
 <script src="finish.js?v=65"></script>
 <script src="custom-audio.js?v=65"></script>
 <script src="suoni-locali.js?v=1"></script>
+<script src="mix.js?v=1"></script>
 <script>document.body.style.backgroundImage=getComputedStyle(document.getElementById('art')).backgroundImage;</script>
 </body>
 </html>

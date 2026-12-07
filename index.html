@@ -10,6 +10,8 @@
 <title>Memory Sonoro · Colori da Ascoltare</title>
 <link rel="stylesheet" href="levels.css?v=70">
 <style>.savana-thumb{background-image:url("artwork/savana-pulita.png?v=8c")!important}.natale-thumb{background-image:url("artwork/natale.svg?v=1")!important}
+.mix-thumb{background:linear-gradient(160deg,#ff5f6d,#ffc371 30%,#5ee7a0 55%,#4facfe 78%,#a66cff)!important;display:grid!important;place-items:center}
+.mix-emojis{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:clamp(30px,9vw,54px);filter:drop-shadow(0 3px 3px #0004);text-align:center}
 .thumb{position:relative}
 .level-card.locked .thumb{filter:grayscale(1) brightness(.75)}
 .level-card.locked{cursor:not-allowed}
@@ -28,7 +30,7 @@
   <p class="choose">Scegli un livello</p>
   <section class="level-grid" id="levelGrid"></section>
 </main>
-<script src="progress.js?v=1"></script>
+<script src="progress.js?v=2"></script>
 <script>
 const levels=[
  {name:'La fattoria',icon:'🐄',cls:'l0',href:'play.html?level=0&build=65',key:'level-0'},
@@ -40,20 +42,24 @@ const levels=[
  {name:'Il mare',icon:'🌊',cls:'l6',href:'play.html?level=2&build=65',key:'level-2'},
  {name:'La savana',icon:'🦁',cls:'savana-thumb',href:'savana.html?v=8c',key:'savana'},
  {name:'Natale',icon:'🎄',cls:'natale-thumb',href:'natale.html?v=1',key:'natale'},
- {name:'Suoni monelli',icon:'💨',cls:'l7',href:'play.html?level=7&build=65',key:'level-7',locked:true}
+ {name:'Suoni monelli',icon:'💨',cls:'l7',href:'play.html?level=7&build=65',key:'level-7',locked:'monelli'},
+ {name:'Mix a sorpresa',icon:'🎲',cls:'mix-thumb',href:'play.html?level=8&build=65',key:'level-8',locked:'mix'}
 ];
 const grid=document.querySelector('#levelGrid');
 function render(){
   grid.innerHTML='';
-  const unlocked=MSProgress.monelliUnlocked(),done=MSProgress.doneCount(),tot=MSProgress.required.length;
+  const done=MSProgress.doneCount(),tot=MSProgress.required.length;
+  const unlocked={monelli:MSProgress.monelliUnlocked(),mix:MSProgress.mixUnlocked()};
+  const hint={monelli:`Completa tutti gli altri livelli (${done}/${tot})`,mix:'Completa i Suoni monelli'};
   levels.forEach((x,i)=>{
-    const isLocked=x.locked&&!unlocked;
+    const isLocked=!!x.locked&&!unlocked[x.locked];
     const a=document.createElement('a');
     a.className='level-card'+(isLocked?' locked':'');
     a.href=isLocked?'#':x.href;
-    const tick=!x.locked&&MSProgress.isDone(x.key)?'<span class="done-badge" aria-label="Completato">⭐</span>':'';
-    const sub=isLocked?`<small>🔒 Completa tutti gli altri livelli (${done}/${tot})</small>`:'';
-    a.innerHTML=`<span class="thumb level-bg ${x.cls}">${tick}</span>${isLocked?'<span class="lock-icon">🔒</span>':''}<span class="level-label"><b>Livello ${i+1}</b><span>${x.icon} ${x.name}</span>${sub}</span>`;
+    const tick=!isLocked&&MSProgress.isDone(x.key)?'<span class="done-badge" aria-label="Completato">⭐</span>':'';
+    const sub=isLocked?`<small>🔒 ${hint[x.locked]}</small>`:'';
+    const inner=x.cls==='mix-thumb'?'<span class="mix-emojis">'+['🐄','🚂','🦁','🎅','💨','🐬'].map(e=>'<span>'+e+'</span>').join('')+'</span>':'';
+    a.innerHTML=`<span class="thumb level-bg ${x.cls}">${inner}${tick}</span>${isLocked?'<span class="lock-icon">🔒</span>':''}<span class="level-label"><b>Livello ${i+1}</b><span>${x.icon} ${x.name}</span>${sub}</span>`;
     if(isLocked) a.onclick=e=>{e.preventDefault();a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')};
     grid.appendChild(a);
   });
