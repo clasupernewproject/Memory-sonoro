@@ -15,7 +15,7 @@ Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e s
 - `mix.js` – livello "Mix a sorpresa" (Livello 11): a ogni partita pesca 6 suoni a caso da tutti i livelli e uno sfondo a caso
 - `levels.css` – grafica
 - `progress.js` – ricorda i livelli completati (sul dispositivo) e tiene bloccati i "Suoni monelli" finché non sono stati completati tutti gli altri livelli; il "Mix a sorpresa" si sblocca dopo aver completato i Suoni monelli. Per provare l'app: 5 tocchi veloci sul titolo del menu sbloccano tutto.
-- `artwork/` – sfondi dei livelli (`natale.png` è generato da `scripts/sfondo-natale.py`)
+- `artwork/` – sfondi dei livelli (`natale.png` è il disegno di Natale fatto con ChatGPT, ritagliato a 2:3)
 - `audio/` – suoni registrati da Claudio (`audio/natale/`) e suoni d'archivio convertiti in MP3 (`audio/suoni/`, fonti in `audio/fonti.tsv`)
 
 Per aggiungere un suono d'archivio: aggiungi una riga in `audio/fonti.tsv`; l'automazione GitHub "Scarica e converti i suoni" lo scarica e lo converte da sola.
