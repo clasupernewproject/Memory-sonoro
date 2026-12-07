@@ -39,8 +39,9 @@
   screen.appendChild(banner);
   let lastBg=-1;
   function pickBg(){
-    let bg;do{bg=Math.floor(Math.random()*8)}while(bg===lastBg);lastBg=bg;
-    for(let i=0;i<8;i++){art.classList.remove('l'+i);screen.classList.remove('l'+i)}
+    const BGS=[0,1,2,3,4,5,6,7,9];
+    let bg;do{bg=BGS[Math.floor(Math.random()*BGS.length)]}while(bg===lastBg);lastBg=bg;
+    for(let i=0;i<10;i++){art.classList.remove('l'+i);screen.classList.remove('l'+i)}
     art.classList.add('l'+bg);screen.classList.add('l'+bg);
     document.body.style.backgroundImage=getComputedStyle(art).backgroundImage;
   }

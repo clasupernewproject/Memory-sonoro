@@ -8,7 +8,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Memory Sonoro</title>
-<link rel="stylesheet" href="levels.css?v=70">
+<link rel="stylesheet" href="levels.css?v=71">
 <style>
 .home{background:#fff!important;color:#173d9b!important;font-size:clamp(30px,7vw,52px)!important;display:grid!important;place-items:center!important;font-weight:900!important;box-shadow:0 2px 8px #0002!important;line-height:1!important}
 .finish-parade{position:absolute;z-index:19;inset:0;pointer-events:none;overflow:hidden;display:none}
@@ -16,7 +16,7 @@
 .screen.l0 .mix-banner{--banner-top:18.4%}.screen.l7 .mix-banner{--banner-top:15.6%}
 .animal-tower{position:absolute;left:50%;bottom:9%;width:46%;height:64%;transform:translateX(-50%);transform-origin:50% 100%}
 </style>
-<script src="progress.js?v=2"></script>
+<script src="progress.js?v=3"></script>
 </head>
 <body class="play-page">
 <main id="screen" class="screen">
@@ -30,7 +30,7 @@
   <div id="finishParade" class="finish-parade" aria-hidden="true"><div id="animalTower" class="animal-tower"></div></div>
   <div id="win" class="win" hidden><div class="panel"><div class="stars">⭐ ✨ ⭐</div><h2>Bravissimo!</h2><p>Hai trovato tutte le coppie.</p><button id="again">Gioca ancora</button><a href="index.html?v=65">Scegli un altro livello</a></div></div>
 </main>
-<script src="levels.js?v=65"></script>
+<script src="levels.js?v=66"></script>
 <script>
 LEVELS[0].items.find(x=>x.id==='sheep').audio='https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_bleating.ogg';
 LEVELS[0].items.find(x=>x.id==='rooster').start=0.55;
@@ -62,7 +62,7 @@ night.find(x=>x.id==='wind').audio='https://upload.wikimedia.org/wikipedia/commo
 night.find(x=>x.id==='nightbird').audio='https://upload.wikimedia.org/wikipedia/commons/a/a9/Red-necked_Nightjar_call_%28Caprimulgus_ruficollis%29.ogg';
 const forcedBg={5:2,2:6,6:5};
 if(Object.prototype.hasOwnProperty.call(forcedBg,levelIndex)){
-  for(let i=0;i<8;i++){art.classList.remove('l'+i);screen.classList.remove('l'+i)}
+  for(let i=0;i<10;i++){art.classList.remove('l'+i);screen.classList.remove('l'+i)}
   const bg=forcedBg[levelIndex];art.classList.add('l'+bg);screen.classList.add('l'+bg);
 }
 if(levelIndex===6){
@@ -74,7 +74,7 @@ if(levelIndex===6){
 <script src="finish.js?v=65"></script>
 <script src="custom-audio.js?v=65"></script>
 <script src="suoni-locali.js?v=1"></script>
-<script src="mix.js?v=1"></script>
+<script src="mix.js?v=2"></script>
 <script>document.body.style.backgroundImage=getComputedStyle(document.getElementById('art')).backgroundImage;</script>
 </body>
 </html>

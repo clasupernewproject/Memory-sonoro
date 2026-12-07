@@ -5,7 +5,7 @@
   const win=document.querySelector('#win');
   if(!parade||!tower||!win) return;
 
-  const sizeRank={horse:100,cow:95,bear:94,jaguar:90,deer:86,wolf:82,pig:76,dog:70,sheep:68,dolphin:66,eagle:62,monkey:58,rooster:50,parrot:48,owl:47,toucan:45,gull:44,woodpecker:43,nightbird:42,squirrel:38,marmot:38,frog:30,cricket:22,bus:100,train:95,boat:85,wave:80,siren:70,horn:65,bell:50,beep:45,splash:40,shell:35,wind:30,rain:30,stream:30,leaves:25,cowbell:25,fart:55,burp:50,raspberry:45,sneeze:40,hiccup:35,bla:30};
+  const sizeRank={horse:100,cow:95,bear:94,jaguar:90,deer:86,wolf:82,pig:76,dog:70,sheep:68,dolphin:66,eagle:62,monkey:58,rooster:50,parrot:48,owl:47,toucan:45,gull:44,woodpecker:43,nightbird:42,squirrel:38,marmot:38,frog:30,cricket:22,bus:100,train:95,boat:85,wave:80,siren:70,horn:65,bell:50,beep:45,splash:40,shell:35,wind:30,rain:30,stream:30,leaves:25,cowbell:25,santa:92,sleigh:88,gift:45,bells:50,fire:40,snow:28,fart:55,burp:50,raspberry:45,sneeze:40,hiccup:35,bla:30};
   let running=false,allowWin=false,timers=[],musicCtx=null;
   const later=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
   const clearAll=()=>{timers.forEach(clearTimeout);timers=[]};
