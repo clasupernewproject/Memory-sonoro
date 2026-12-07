@@ -4,9 +4,9 @@ Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e s
 
 ## File del progetto
 - `index.html` – menu con la scelta dei livelli
-- `play.html` – il gioco (livelli 1–8, scelti con `?level=`)
+- `play.html` – il gioco (tutti i livelli tranne La savana, scelti con `?level=`; Natale è `?level=9`)
 - `savana.html` – livello La savana
-- `natale.html` – livello Natale
+- `natale.html` – vecchio indirizzo del livello Natale: ora porta a `play.html?level=9`
 - `halloween.html` – livello Halloween (non ancora nel menu)
 - `levels.js` – elenco dei livelli, dei suoni e logica del gioco
 - `finish.js` – animazione finale
@@ -15,7 +15,7 @@ Gioco di memory sonoro per bambini: si girano le carte, si ascoltano i suoni e s
 - `mix.js` – livello "Mix a sorpresa" (Livello 11): a ogni partita pesca 6 suoni a caso da tutti i livelli e uno sfondo a caso
 - `levels.css` – grafica
 - `progress.js` – ricorda i livelli completati (sul dispositivo) e tiene bloccati i "Suoni monelli" finché non sono stati completati tutti gli altri livelli; il "Mix a sorpresa" si sblocca dopo aver completato i Suoni monelli. Per provare l'app: 5 tocchi veloci sul titolo del menu sbloccano tutto.
-- `artwork/` – sfondi dei livelli
+- `artwork/` – sfondi dei livelli (`natale.png` è generato da `scripts/sfondo-natale.py`)
 - `audio/` – suoni registrati da Claudio (`audio/natale/`) e suoni d'archivio convertiti in MP3 (`audio/suoni/`, fonti in `audio/fonti.tsv`)
 
 Per aggiungere un suono d'archivio: aggiungi una riga in `audio/fonti.tsv`; l'automazione GitHub "Scarica e converti i suoni" lo scarica e lo converte da sola.

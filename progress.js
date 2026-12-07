@@ -29,6 +29,8 @@
   if(/savana\.html$/.test(path)) key='savana';
   else if(/natale\.html$/.test(path)) key='natale';
   else if(/play\.html$/.test(path)) key='level-'+(Number(new URLSearchParams(location.search).get('level'))||0);
+  // Natale ora gira in play.html (livello 9) ma tiene la stessa chiave di prima.
+  if(key==='level-9') key='natale';
   if(!key) return;
 
   // Suoni monelli ancora bloccati: torna al menu.

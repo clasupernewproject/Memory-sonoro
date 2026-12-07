@@ -44,7 +44,14 @@ const LEVELS=[
 {id:'hiccup',name:'Singhiozzo',emoji:'😮',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Hiccupsound.ogg'},
 {id:'bla',name:'Bla bla',emoji:'🗯️',audio:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Four%20Years%20Old%20child%20laughing.ogg'}]},
 // Mix a sorpresa: le carte vengono pescate a caso da tutti i livelli (vedi mix.js)
-{name:'Mix a sorpresa',bg:0,items:[]}
+{name:'Mix a sorpresa',bg:0,items:[]},
+{name:'Natale',bg:9,items:[
+{id:'bells',name:'Campanelli',emoji:'🔔',audio:'audio/suoni/natale-bells.mp3'},
+{id:'santa',name:'Babbo Natale',emoji:'🎅',audio:'audio/natale/babbo-natale-claudio.mp3'},
+{id:'sleigh',name:'Slitta',emoji:'🛷',audio:'audio/natale/slitta-claudio.mp3'},
+{id:'gift',name:'Regalo',emoji:'🎁',audio:'audio/natale/regalo-claudio.mp3'},
+{id:'fire',name:'Camino',emoji:'🔥',audio:'audio/suoni/natale-fire.mp3'},
+{id:'snow',name:'Neve',emoji:'❄️',audio:'audio/suoni/natale-wind.mp3'}]}
 ];
 const raw=Number(new URLSearchParams(location.search).get('level')||0);
 const levelIndex=Number.isFinite(raw)?Math.max(0,Math.min(LEVELS.length-1,raw)):0;
@@ -53,7 +60,7 @@ document.title='Memory Sonoro · '+level.name;
 const art=document.querySelector('#art'),screen=document.querySelector('#screen'),grid=document.querySelector('#grid'),movesEl=document.querySelector('#moves'),pairsEl=document.querySelector('#pairs'),win=document.querySelector('#win');
 art.classList.add('l'+level.bg);screen.classList.add('l'+level.bg);
 let first=null,lock=false,moves=0,pairs=0,enabled=true,currentAudio=null,ctx=null;
-function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function stopAudio(){if(currentAudio){try{currentAudio.pause();currentAudio.currentTime=0}catch(e){}currentAudio=null}}
 function audioCtx(){ctx??=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
 function fallbackBeep(){const c=audioCtx(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.value=330;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.2)}
