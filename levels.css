@@ -27,26 +27,28 @@ body{min-height:100svh}
 
 .play-page{display:grid;place-items:center;min-height:100dvh;box-sizing:border-box;background:#80d2fa center/cover no-repeat;overflow:hidden;isolation:isolate;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .screen{position:relative;width:min(100vw,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2 / 3));aspect-ratio:2/3;overflow:hidden;background:#8ed9ff;touch-action:manipulation;-webkit-user-select:none;user-select:none;
- --grid-left:20%;--grid-top:40%;--grid-width:62%;--grid-height:41%;--counter-top:24.3%;--pairs-left:40.1%;--moves-left:68.5%}
+ --grid-left:20%;--grid-top:40%;--grid-width:62%;--grid-height:41%;--gap-x:1%;--gap-y:.5%;--counter-top:24.3%;--pairs-left:40.1%;--moves-left:68.5%}
 .art{position:absolute;inset:0;width:100%;height:100%;background-size:100% 100%;background-position:center}
 
-/* Fine alignment for each generated artwork */
-.screen.l0{--grid-left:22.7%;--grid-top:39.8%;--grid-width:62.6%;--grid-height:39.9%;--counter-top:26.0%;--pairs-left:40.0%;--moves-left:64.6%}
-.screen.l1{--grid-left:20.5%;--grid-top:41.8%;--grid-width:58.0%;--grid-height:40.3%;--counter-top:25.8%;--pairs-left:38.6%;--moves-left:64.2%}
-.screen.l2{--grid-left:19.1%;--grid-top:42.8%;--grid-width:61.8%;--grid-height:38.5%;--counter-top:25.7%;--pairs-left:38.2%;--moves-left:65.4%}
-.screen.l3{--grid-left:20.2%;--grid-top:37.6%;--grid-width:61.4%;--grid-height:42.4%;--counter-top:24.7%;--pairs-left:39.2%;--moves-left:64.7%}
-.screen.l4{--grid-left:20.8%;--grid-top:32.3%;--grid-width:58.4%;--grid-height:49.7%;--counter-top:25.1%;--pairs-left:39.5%;--moves-left:66.0%}
-.screen.l5{--grid-left:16.0%;--grid-top:33.1%;--grid-width:66.0%;--grid-height:48.0%;--counter-top:25.1%;--pairs-left:39.3%;--moves-left:66.0%}
-.screen.l6{--grid-left:17.6%;--grid-top:33.8%;--grid-width:64.8%;--grid-height:49.0%;--counter-top:25.0%;--pairs-left:39.4%;--moves-left:66.2%}
-.screen.l9{--grid-left:16.5%;--grid-top:33.4%;--grid-width:67.0%;--grid-height:47.6%;--counter-top:24.85%;--pairs-left:38.25%;--moves-left:64.6%}
-.screen.l7{--grid-left:19.1%;--grid-top:31.8%;--grid-width:60.7%;--grid-height:41.8%;--counter-top:25.2%;--pairs-left:39.8%;--moves-left:66.1%}
+/* Fine alignment for each generated artwork: misurato sui riquadri disegnati in ogni sfondo,
+   cosi' la carta che si gira resta esattamente sopra il suo riquadro.
+   Le classi lN indicano lo SFONDO (non il numero del livello): vedi forcedBg in play.html. */
+.screen.l0{--grid-left:22.7%;--grid-top:39.8%;--grid-width:62.5%;--grid-height:40.0%;--gap-x:0.7%;--gap-y:0.3%;--counter-top:26.0%;--pairs-left:40.0%;--moves-left:64.6%}
+.screen.l1{--grid-left:20.2%;--grid-top:41.7%;--grid-width:58.4%;--grid-height:40.5%;--gap-x:1.0%;--gap-y:0.1%;--counter-top:25.8%;--pairs-left:38.6%;--moves-left:64.2%}
+.screen.l2{--grid-left:16.0%;--grid-top:33.1%;--grid-width:66.1%;--grid-height:48.0%;--gap-x:0.8%;--gap-y:0.3%;--counter-top:25.7%;--pairs-left:38.2%;--moves-left:65.4%}
+.screen.l3{--grid-left:19.9%;--grid-top:37.6%;--grid-width:59.5%;--grid-height:42.6%;--gap-x:1.0%;--gap-y:0.2%;--counter-top:24.7%;--pairs-left:39.2%;--moves-left:64.7%}
+.screen.l4{--grid-left:20.8%;--grid-top:32.3%;--grid-width:58.2%;--grid-height:49.8%;--gap-x:0.6%;--gap-y:0.0%;--counter-top:25.1%;--pairs-left:39.5%;--moves-left:66.0%}
+.screen.l5{--grid-left:16.5%;--grid-top:33.0%;--grid-width:66.1%;--grid-height:48.6%;--gap-x:0.8%;--gap-y:0.2%;--counter-top:25.1%;--pairs-left:39.3%;--moves-left:66.0%}
+.screen.l6{--grid-left:19.2%;--grid-top:42.9%;--grid-width:61.6%;--grid-height:38.6%;--gap-x:0.8%;--gap-y:0.1%;--counter-top:25.0%;--pairs-left:39.4%;--moves-left:66.2%}
+.screen.l9{--grid-left:16.6%;--grid-top:33.3%;--grid-width:66.8%;--grid-height:47.8%;--gap-x:1.6%;--gap-y:0.7%;--counter-top:24.85%;--pairs-left:38.25%;--moves-left:64.6%}
+.screen.l7{--grid-left:19.2%;--grid-top:31.7%;--grid-width:60.4%;--grid-height:41.9%;--gap-x:0.7%;--gap-y:0.0%;--counter-top:25.2%;--pairs-left:39.8%;--moves-left:66.1%}
 
 .counter{position:absolute;z-index:7;font-weight:950;color:#112d70;display:grid;place-items:center;background:#fff;border-radius:999px;box-shadow:none;font-size:clamp(14px,3.6vw,25px);height:4.2%;top:var(--counter-top);min-width:42px}
 .pairs-counter{left:var(--pairs-left);width:7.5%}.moves-counter{left:var(--moves-left);width:7.5%}
 .hot{position:absolute;z-index:9;border:0;background:transparent;-webkit-tap-highlight-color:transparent}
 .restart{left:47%;top:20%;width:8%;height:6%;opacity:0}
 .sound-toggle{left:1.5%;top:1.3%;width:13%;height:8%;font-size:0;border-radius:50%;background:transparent;box-shadow:none;min-width:44px;min-height:44px;opacity:0}
-.game-grid{position:absolute;z-index:6;left:var(--grid-left);top:var(--grid-top);width:var(--grid-width);height:var(--grid-height);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1.1% 1.4%}
+.game-grid{position:absolute;z-index:6;left:var(--grid-left);top:var(--grid-top);width:var(--grid-width);height:var(--grid-height);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap-y) var(--gap-x)}
 .card{position:relative;min-width:0;min-height:0;border:0;padding:0;border-radius:8%;background:transparent;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .34s ease;-webkit-transition:-webkit-transform .34s ease}
 .card.flipped .inner{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}
