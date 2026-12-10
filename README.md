@@ -31,3 +31,11 @@ Il gioco viene trasformato in app con Capacitor e compilato sui Mac di GitHub (n
 - `resources/` – icona e schermata di avvio
 - `scripts/prepara-www.sh` – copia in `www/` i file del gioco
 - `.github/workflows/ios-testflight.yml` – compila e carica su TestFlight; si avvia a mano da Actions e usa i secrets `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`.
+
+## App Android (Google Play)
+Stesso gioco e stesso progetto Capacitor dell'app iOS, compilato sui computer di GitHub (non serve Android Studio).
+- `.github/workflows/android-play.yml` – si avvia a mano da Actions → "App Android per Google Play".
+  - Produce sempre `MemorySonoro-APK-di-prova`: un APK da installare su un telefono Android per provare il gioco.
+  - Se ci sono i secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` produce anche `MemorySonoro-AAB-per-Google-Play`, il file firmato da caricare su Google Play Console.
+- Il numero di versione (versionCode) è il numero dell'esecuzione dell'automazione, così ogni caricamento su Google Play ha un numero nuovo.
+- La chiave di caricamento (file .jks) e le sue password vanno conservate al sicuro: servono per tutti gli aggiornamenti futuri.
