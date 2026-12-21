@@ -25,6 +25,11 @@ Le versioni precedenti (play-v20 … v65, ecc.) sono state rimosse a dicembre 20
 ## Pubblicazione su GitHub Pages
 Settings → Pages → Deploy from a branch → `main` / `root`.
 
+- `privacy.html` – privacy policy dell'app (link richiesto da App Store e Google Play): https://clasupernewproject.github.io/memory-sonoro/privacy.html
+- `supporto.html` – pagina di supporto con contatti e crediti: https://clasupernewproject.github.io/memory-sonoro/supporto.html
+
+Queste due pagine non entrano nell'app (`scripts/prepara-www.sh` copia solo i file del gioco).
+
 ## App iOS (TestFlight)
 Il gioco viene trasformato in app con Capacitor e compilato sui Mac di GitHub (non serve un Mac).
 - `capacitor.config.json` – nome e identificativo dell'app (`it.claudiobocchi.memorysonoro`)
